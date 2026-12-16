@@ -1,40 +1,78 @@
 
 import csv
 from pathlib import Path
-from .analytics import summarize
-from .quality import check_quality
+from summarize import count_frequency, most_frequent
+from quality_check import (
+    find_duplicated_url,
+    find_malformed_urls,
+    find_invalid_datetime
+)
 
 
-def write_reports(entries, output_dir):
+def write_reports(records, output_dir):
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
-    s, q = summarize(entries), check_quality(entries)
-    total = s['total']
 
-    with (out / 'summary.csv').open('w', newline='', encoding='utf-8') as f:
+    total = len(records)
+
+    summary = {
+        'status': count_frequency(
+            r.url_status for r in records
+        ),
+        'tags': count_frequency(
+            str(tag).strip().lower()
+            for r in records
+            for tag in (r.tags or [])
+            if str(tag).strip()
+        ),
+        'hosts': count_frequency(
+            r.hostname.lower() for r in records
+        ),
+        'schemes': count_frequency(
+            r.scheme.lower() for r in records
+        ),
+        'dates': count_frequency(
+            str(r.date) for r in records if r.date
+        )
+    }
+
+    def percentage(count):
+        return count / total * 100 if total else 0
+
+    # SUMMARY CSV
+    with (out / 'summary.csv').open(
+        'w', newline='', encoding='utf-8-sig'
+    ) as f:
         writer = csv.writer(f)
-        writer.writerow(['category', 'value', 'count'])
-        writer.writerow(['overview', 'total', total])
+        writer.writerow([
+            'category', 'value', 'count', 'percentage'
+        ])
+        writer.writerow([
+            'overview', 'total', total, 100 if total else 0
+        ])
 
-        for category in ('status', 'tags', 'hosts', 'schemes', 'dates'):
-            for value, count in s[category].most_common():
-                writer.writerow([category, value, count])
+        for category, counts in summary.items():
+            for name, count in most_frequent(counts, None):
+                writer.writerow([
+                    category, name, count, round(percentage(count), 2)
+                ])
 
-    with (out / 'summary.txt').open('w', encoding='utf-8') as f:
+    # SUMMARY TXT
+    with (out / 'summary.txt').open(
+        'w', encoding='utf-8'
+    ) as f:
         f.write('URLHAUS FREQUENCY REPORT: TAGS AND HOSTS\n')
         f.write('=' * 65 + '\n')
-        f.write(f'Total records: {total:,}\n')
-        f.write(f"Mean URL length: {s['mean_url_length']:.2f}\n\n")
+        f.write(f'Total records: {total:,}\n\n')
 
         f.write('IMPORTANT: FREQUENCY IS NOT RISK SEVERITY\n')
         f.write('=' * 65 + '\n')
         f.write(
-            'The counts below show how often tags and hosts appear in\n'
-            'this dataset, not how dangerous they are.\n\n'
-            'A higher frequency does not necessarily indicate greater\n'
-            'risk severity, and a lower frequency does not imply safety.\n'
-            'A hosting platform appearing frequently is not necessarily\n'
-            'malicious itself.\n\n'
+            'The counts below describe how often tags and hosts\n'
+            'appear in this dataset, not how dangerous they are.\n\n'
+            'High frequency does not necessarily mean greater risk.\n'
+            'Low frequency does not imply safety.\n'
+            'A frequently appearing host is not necessarily malicious.\n\n'
         )
 
         for category, title in (
@@ -43,13 +81,18 @@ def write_reports(entries, output_dir):
         ):
             f.write(title + '\n')
             f.write('-' * 65 + '\n')
-            f.write(f"{'Name':<35} {'Count':>12} {'Percentage':>12}\n")
+            f.write(
+                f"{'Name':<35} {'Count':>12} {'Percentage':>12}\n"
+            )
 
-            for name, count in s[category].most_common(15):
-                percentage = count / total * 100 if total else 0
+            for name, count in most_frequent(
+                summary[category], 15
+            ):
                 safe_name = str(name).replace('.', '[.]')
                 f.write(
-                    f'{safe_name:<35} {count:>12,} {percentage:>11.1f}%\n'
+                    f'{safe_name:<35} '
+                    f'{count:>12,} '
+                    f'{percentage(count):>11.1f}%\n'
                 )
 
             f.write('\n')
@@ -57,20 +100,27 @@ def write_reports(entries, output_dir):
         f.write('NOTES\n')
         f.write('-' * 65 + '\n')
         f.write(
-            '- One URL may contain multiple tags, so tag percentages\n'
-            '  may add up to more than 100%.\n'
-            '- This report represents one snapshot of the dataset.\n'
+            '- One URL may contain multiple tags.\n'
+            '- Tag percentages may exceed 100% in total.\n'
+            '- This report represents one feed snapshot.\n'
             '- Counts do not measure actual risk severity.\n'
-            '- No live URLs were accessed during this analysis.\n\n'
+            '- No live URLs were accessed.\n\n'
         )
 
         f.write('DATA QUALITY\n')
         f.write('-' * 65 + '\n')
-        for key, values in q.items():
-            f.write(f'{key}: {len(values)}; record IDs: {values[:30]}\n')
 
+        duplicated = find_duplicated_url(records)
+        malformed = find_malformed_urls(records)
+        invalid_dates = find_invalid_datetime(records)
+
+        f.write(f'Duplicate URL groups: {len(duplicated)}\n')
+        f.write(f'Malformed URLs: {len(malformed)}\n')
+        f.write(f'Invalid timestamps: {len(invalid_dates)}\n')
+
+    # VALIDATION CSV
     with (out / 'validation_30.csv').open(
-        'w', newline='', encoding='utf-8'
+        'w', newline='', encoding='utf-8-sig'
     ) as f:
         writer = csv.writer(f)
         writer.writerow([
@@ -79,5 +129,9 @@ def write_reports(entries, output_dir):
             'notes', 'reviewer', 'review_date'
         ])
 
-        for e in entries[:30]:
-            writer.writerow([e.id, '', '', '', '', '', '', ''])
+        for r in records[:30]:
+            writer.writerow([
+                r.id, '', '', '', '', '', '', ''
+            ])
+
+    return out / 'summary.txt'
