@@ -1,0 +1,74 @@
+URLHAUS SNAPSHOT COMPARISON
+==============================================================================
+
+SNAPSHOT 1
+File: urlhaus_snapshot.json
+Total records: 611
+Unique IDs:     611
+Unique ID+URL pairs: 611
+First dateadded: 2026-11-15
+Last dateadded:  2026-11-15
+
+SNAPSHOT 2
+File: urlhaus_snapshot2.json
+Total records: 506
+Unique IDs:     506
+Unique ID+URL pairs: 506
+First dateadded: 2026-11-24
+Last dateadded:  2026-11-25
+
+1. RECORD COMPARISON (DISTINCT ID + URL PAIRS)
+------------------------------------------------------------------------------
+Only in snapshot 1: 611
+Only in snapshot 2: 506
+In both snapshots:  0
+
+DISTINCT ID OVERLAP
+Only in snapshot 1: 611
+Only in snapshot 2: 506
+In both snapshots:  0
+Difference in row counts (2 - 1): -105
+
+2. STATUS COMPARISON
+------------------------------------------------------------------------------
+Status                       Snapshot 1              Snapshot 2
+offline                     119 (19.5%)             134 (26.5%)
+online                      492 (80.5%)             372 (73.5%)
+
+3. TOP TAGS (TOP 5 FROM EACH SNAPSHOT)
+------------------------------------------------------------------------------
+Name                                          Snapshot 1           Snapshot 2
+github                                         17 (2.8%)          176 (34.8%)
+mozi                                           35 (5.7%)          128 (25.3%)
+salatstealer                                    6 (1.0%)          138 (27.3%)
+exe                                             1 (0.2%)          119 (23.5%)
+elf                                            48 (7.9%)           70 (13.8%)
+mirai                                           0 (0.0%)           82 (16.2%)
+32-bit                                         34 (5.6%)            40 (7.9%)
+mips                                           19 (3.1%)            24 (4.7%)
+zip                                            18 (2.9%)             4 (0.8%)
+
+4. TOP HOSTS (TOP 5 FROM EACH SNAPSHOT)
+------------------------------------------------------------------------------
+Name                                          Snapshot 1           Snapshot 2
+204[.]141[.]236[.]157                        340 (55.6%)             0 (0.0%)
+github[.]com                                    7 (1.1%)          140 (27.7%)
+raw[.]githubusercontent[.]com                  10 (1.6%)            36 (7.1%)
+38[.]39[.]30[.]232                             20 (3.3%)             0 (0.0%)
+31[.]76[.]252[.]97                             16 (2.6%)             0 (0.0%)
+94[.]228[.]175[.]10                            16 (2.6%)             0 (0.0%)
+191[.]217[.]250[.]87                           11 (1.8%)             0 (0.0%)
+cdn[.]discordapp[.]com                          2 (0.3%)             8 (1.6%)
+93[.]152[.]221[.]229                            0 (0.0%)             8 (1.6%)
+supchat[.]cc                                    0 (0.0%)             8 (1.6%)
+
+5. NOTES
+------------------------------------------------------------------------------
+- Entry overlap uses (ID, URL) pairs; ID overlap is reported separately.
+- Overlap uses distinct values and may differ from total row counts.
+- Frequencies are aggregated independently for each snapshot.
+- Tag counts may exceed record counts because records can have multiple tags.
+- First/last dates use dateadded, not snapshot capture time.
+- Two snapshots alone do not establish a long-term trend.
+- Frequency changes are not evidence of a change in risk severity.
+- No live URLs were accessed.

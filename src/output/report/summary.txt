@@ -1,0 +1,64 @@
+URLHAUS FREQUENCY REPORT: TAGS AND HOSTS
+========================================================================
+Source file: urlhaus_snapshot.json
+Total records: 611
+First dateadded: 2026-11-15
+Last dateadded:  2026-11-15
+
+IMPORTANT: FREQUENCY IS NOT RISK SEVERITY
+------------------------------------------------------------------------
+These are frequencies in this file, not measures of danger.
+A frequently observed host is not necessarily malicious.
+Low frequency does not imply safety.
+
+TOP 15 TAGS
+------------------------------------------------------------------------
+Name                                         Count      % of records
+elf                                             48              7.9%
+mozi                                            35              5.7%
+32-bit                                          34              5.6%
+mips                                            19              3.1%
+zip                                             18              2.9%
+github                                          17              2.8%
+arm                                             16              2.6%
+honeypot                                        12              2.0%
+clickfix                                        10              1.6%
+password-protected                               9              1.5%
+smartloader                                      9              1.5%
+salatstealer                                     6              1.0%
+iot                                              5              0.8%
+loader                                           5              0.8%
+hacktool                                         5              0.8%
+
+TOP 15 HOSTS
+------------------------------------------------------------------------
+Name                                         Count      % of records
+204[.]141[.]236[.]157                          340             55.6%
+38[.]39[.]30[.]232                              20              3.3%
+31[.]76[.]252[.]97                              16              2.6%
+94[.]228[.]175[.]10                             16              2.6%
+191[.]217[.]250[.]87                            11              1.8%
+raw[.]githubusercontent[.]com                   10              1.6%
+151[.]241[.]154[.]220                           10              1.6%
+github[.]com                                     7              1.1%
+210[.]245[.]164[.]75                             3              0.5%
+154[.]94[.]232[.]212                             3              0.5%
+93[.]152[.]211[.]27                              3              0.5%
+45[.]94[.]47[.]126                               2              0.3%
+kernelscv[.]cfd                                  2              0.3%
+raster15[.]com                                   2              0.3%
+105[.]225[.]127[.]47                             2              0.3%
+
+DATA QUALITY
+------------------------------------------------------------------------
+Duplicate URL groups: 0
+Malformed URLs:       0
+Invalid timestamps:  0
+
+NOTES
+------------------------------------------------------------------------
+- One record may contain multiple tags.
+- Tag counts are occurrences; their percentages may sum above 100%.
+- Date range is based on dateadded, not snapshot capture time.
+- validation_30.csv contains the first 30 records for manual review.
+- No live URLs were accessed.
