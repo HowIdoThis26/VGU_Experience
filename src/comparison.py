@@ -1,6 +1,7 @@
-
 import csv
 from pathlib import Path
+
+import numpy as np
 
 from summarize import count_frequency, most_frequent
 
@@ -340,7 +341,8 @@ def write_comparison(
             "snapshot_1_percentage",
             "snapshot_2_count",
             "snapshot_2_percentage",
-            "difference"
+            "difference",
+            "difference_pct_points"
         ])
 
         writer.writerow([
@@ -350,7 +352,8 @@ def write_comparison(
             100 if result["a_count"] else 0,
             result["b_count"],
             100 if result["b_count"] else 0,
-            result["b_count"] - result["a_count"]
+            result["b_count"] - result["a_count"],
+            ""
         ])
 
         writer.writerow([
@@ -360,7 +363,8 @@ def write_comparison(
             "",
             result["b_unique_ids"],
             "",
-            result["b_unique_ids"] - result["a_unique_ids"]
+            result["b_unique_ids"] - result["a_unique_ids"],
+            ""
         ])
 
         writer.writerow([
@@ -370,7 +374,8 @@ def write_comparison(
             "",
             result["b_unique_entries"],
             "",
-            result["b_unique_entries"] - result["a_unique_entries"]
+            result["b_unique_entries"] - result["a_unique_entries"],
+            ""
         ])
 
         for key in (
@@ -380,37 +385,35 @@ def write_comparison(
         ):
             writer.writerow([
                 "entry_overlap", key,
-                result[key], "", "", "", ""
+                result[key], "", "", "", "", ""
             ])
 
         for key in ("only_a", "only_b", "common"):
             writer.writerow([
                 "id_overlap", key,
-                result[key], "", "", "", ""
+                result[key], "", "", "", "", ""
             ])
 
         for category in ("status", "tags", "hosts"):
-            if category == "status":
-                names = statuses
-            else:
-                names = top[category]
+            names = statuses if category == "status" else top[category]
 
-            for name in names:
-                x = result["a"][category].get(name, 0)
-                y = result["b"][category].get(name, 0)
+            x = np.array([result["a"][category].get(n, 0) for n in names])
+            y = np.array([result["b"][category].get(n, 0) for n in names])
+            px = x / max(result["a_count"], 1) * 100
+            py = y / max(result["b_count"], 1) * 100
+
+            for name, a_n, a_p, b_n, b_p in zip(
+                names, x.tolist(), px.tolist(), y.tolist(), py.tolist()
+            ):
+                if category == "hosts":
+                    name = name.replace(".", "[.]")
 
                 writer.writerow([
                     category,
                     _csv_text(name),
-                    x,
-                    round(
-                        percentage(x, result["a_count"]), 2
-                    ),
-                    y,
-                    round(
-                        percentage(y, result["b_count"]), 2
-                    ),
-                    y - x
+                    a_n, round(a_p, 2),
+                    b_n, round(b_p, 2),
+                    b_n - a_n, round(b_p - a_p, 2)
                 ])
 
     return txt_path

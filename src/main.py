@@ -1,4 +1,3 @@
-
 from datetime import date
 from pathlib import Path
 
@@ -138,7 +137,9 @@ def menu():
             print(f"Matched records: {len(matches):,}")
 
             for record in matches[:20]:
-                print(record)
+                # Defang so the URL is not clickable
+                url = record.url.replace("http", "hxxp", 1).replace(".", "[.]")
+                print(record.id, record.url_status, record.date, url)
 
             if len(matches) > 20:
                 print(
@@ -177,6 +178,23 @@ def menu():
             )
 
             print("\n" + report_path.read_text(encoding="utf-8"))
+
+            # Plots are optional: a plotting error must not stop the menu
+            try:
+                from plots import create_plots
+
+                create_plots(records, OUTPUT_DIR / "plots")
+                print(f"Plots: {OUTPUT_DIR / 'plots'}")
+
+            except (
+                ImportError,
+                OSError,
+                ValueError,
+                TypeError,
+                KeyError,
+                AttributeError
+            ) as error:
+                print(f"Plots not generated: {error}")
 
         elif choice == "5":
             try:

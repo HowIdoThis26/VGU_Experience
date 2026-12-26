@@ -1,6 +1,8 @@
-
 import csv
+import random
 from pathlib import Path
+
+import numpy as np
 
 from summarize import count_frequency, most_frequent
 from quality_check import (
@@ -89,13 +91,15 @@ def write_reports(
         ])
 
         for category, counts in summary.items():
-            for name, count in most_frequent(counts, None):
-                writer.writerow([
-                    category,
-                    _csv_text(name),
-                    count,
-                    round(percentage(count), 2)
-                ])
+            pairs = most_frequent(counts, None)
+            values = np.array([c for _, c in pairs], dtype=float)
+            percents = np.round(values / max(total, 1) * 100, 2)
+
+            for (name, count), pct in zip(pairs, percents.tolist()):
+                if category == "hosts":
+                    name = name.replace(".", "[.]")
+
+                writer.writerow([category, _csv_text(name), count, pct])
 
     # ===== DATA QUALITY =====
 
@@ -201,35 +205,42 @@ def write_reports(
         )
 
         f.write(
-            "- validation_30.csv contains the first "
-            "30 records for manual review.\n"
+            "- validation_30.csv contains up to 30 randomly "
+            "sampled records (seed 13) for manual review.\n"
         )
 
         f.write("- No live URLs were accessed.\n")
 
     # ===== VALIDATION CSV =====
 
-    with (out / "validation_30.csv").open(
-        "w", newline="", encoding="utf-8-sig"
-    ) as f:
+    validation_path = out / "validation_30.csv"
 
-        writer = csv.writer(f)
+    # Never overwrite manual review work
+    if not validation_path.exists():
+        sample = random.Random(13).sample(records, min(30, total))
 
-        writer.writerow([
-            "id",
-            "raw_url_checked",
-            "raw_status_checked",
-            "raw_tags_checked",
-            "raw_date_checked",
-            "notes",
-            "reviewer",
-            "review_date"
-        ])
+        with validation_path.open(
+            "w", newline="", encoding="utf-8-sig"
+        ) as f:
 
-        for r in records[:30]:
+            writer = csv.writer(f)
+
             writer.writerow([
-                _csv_text(r.id),
-                "", "", "", "", "", "", ""
+                "id", "url_defanged", "status", "tags", "dateadded",
+                "url_ok", "status_ok", "tags_ok", "date_ok",
+                "notes", "reviewer", "review_date"
             ])
+
+            for r in sample:
+                url = r.url.replace("http", "hxxp", 1).replace(".", "[.]")
+
+                writer.writerow([
+                    _csv_text(r.id),
+                    _csv_text(url),
+                    _csv_text(r.url_status),
+                    _csv_text(";".join(r.tags or [])),
+                    r.dateadded,
+                    "", "", "", "", "", "", ""
+                ])
 
     return txt_path

@@ -60,5 +60,5 @@ NOTES
 - One record may contain multiple tags.
 - Tag counts are occurrences; their percentages may sum above 100%.
 - Date range is based on dateadded, not snapshot capture time.
-- validation_30.csv contains the first 30 records for manual review.
+- validation_30.csv contains up to 30 randomly sampled records (seed 13) for manual review.
 - No live URLs were accessed.
