@@ -1,0 +1,65 @@
+URLHAUS SNAPSHOT COMPARISON
+==============================================================================
+
+SNAPSHOT 1
+File: Dataset.json
+Total records: 114,734
+Unique IDs:     114,734
+Unique ID+URL pairs: 114,734
+First dateadded: 2026-10-16
+Last dateadded:  2026-11-15
+
+SNAPSHOT 2
+File: Dataset_2026-11-25.json
+Total records: 60,638
+Unique IDs:     60,638
+Unique ID+URL pairs: 60,638
+First dateadded: 2026-10-26
+Last dateadded:  2026-11-25
+
+1. RECORD COMPARISON (DISTINCT ID + URL PAIRS)
+------------------------------------------------------------------------------
+Only in snapshot 1: 63,263
+Only in snapshot 2: 9,167
+In both snapshots:  51,471
+
+DISTINCT ID OVERLAP
+Only in snapshot 1: 63,263
+Only in snapshot 2: 9,167
+In both snapshots:  51,471
+Difference in row counts (2 - 1): -54,096
+
+2. STATUS COMPARISON
+------------------------------------------------------------------------------
+Status                       Snapshot 1              Snapshot 2
+offline                  24,071 (21.0%)          21,852 (36.0%)
+online                   90,663 (79.0%)          38,786 (64.0%)
+
+3. TOP TAGS (TOP 5 FROM EACH SNAPSHOT)
+------------------------------------------------------------------------------
+Name                                          Snapshot 1           Snapshot 2
+github                                    97,272 (84.8%)       42,668 (70.4%)
+zapret                                    48,323 (42.1%)       22,666 (37.4%)
+zip                                       52,798 (46.0%)        9,595 (15.8%)
+salatstealer                              33,355 (29.1%)       21,979 (36.2%)
+smartloader                               39,098 (34.1%)        8,043 (13.3%)
+
+4. TOP HOSTS (TOP 5 FROM EACH SNAPSHOT)
+------------------------------------------------------------------------------
+Name                                          Snapshot 1           Snapshot 2
+github[.]com                              53,175 (46.3%)       26,040 (42.9%)
+raw[.]githubusercontent[.]com             44,227 (38.5%)       16,696 (27.5%)
+204[.]141[.]236[.]157                         809 (0.7%)         1,112 (1.8%)
+www[.]complianceportals[.]com                 268 (0.2%)           268 (0.4%)
+cdn[.]discordapp[.]com                        229 (0.2%)           261 (0.4%)
+
+5. NOTES
+------------------------------------------------------------------------------
+- Entry overlap uses (ID, URL) pairs; ID overlap is reported separately.
+- Overlap uses distinct values and may differ from total row counts.
+- Frequencies are aggregated independently for each snapshot.
+- Tag counts may exceed record counts because records can have multiple tags.
+- First/last dates use dateadded, not snapshot capture time.
+- Two snapshots alone do not establish a long-term trend.
+- Frequency changes are not evidence of a change in risk severity.
+- No live URLs were accessed.

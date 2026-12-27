@@ -1,0 +1,67 @@
+URLHAUS FREQUENCY REPORT: TAGS AND HOSTS
+========================================================================
+Source file: Dataset.json
+Total records: 114,734
+First dateadded: 2026-10-16
+Last dateadded:  2026-11-15
+
+IMPORTANT: FREQUENCY IS NOT RISK SEVERITY
+------------------------------------------------------------------------
+These are frequencies in this file, not measures of danger.
+A frequently observed host is not necessarily malicious.
+Low frequency does not imply safety.
+
+TOP 15 TAGS
+------------------------------------------------------------------------
+Name                                         Count      % of records
+github                                      97,272             84.8%
+zip                                         52,798             46.0%
+zapret                                      48,323             42.1%
+smartloader                                 39,098             34.1%
+salatstealer                                33,355             29.1%
+exe                                          5,155              4.5%
+elf                                          4,855              4.2%
+mozi                                         4,569              4.0%
+mirai                                        3,210              2.8%
+32-bit                                       2,180              1.9%
+ua-wget                                      2,105              1.8%
+fakegit                                      2,065              1.8%
+mips                                         1,494              1.3%
+arm                                            965              0.8%
+cowrie                                         668              0.6%
+
+TOP 15 HOSTS
+------------------------------------------------------------------------
+Name                                         Count      % of records
+github[.]com                                53,175             46.3%
+raw[.]githubusercontent[.]com               44,227             38.5%
+204[.]141[.]236[.]157                          809              0.7%
+www[.]complianceportals[.]com                  268              0.2%
+cdn[.]discordapp[.]com                         229              0.2%
+179[.]43[.]186[.]214                           225              0.2%
+107[.]175[.]82[.]242                           204              0.2%
+gitlab[.]com                                   181              0.2%
+141[.]255[.]162[.]234                          140              0.1%
+drive[.]google[.]com                           126              0.1%
+46[.]19[.]140[.]50                             118              0.1%
+31[.]56[.]209[.]86                             113              0.1%
+45[.]90[.]163[.]37                             104              0.1%
+45[.]153[.]34[.]235                             87              0.1%
+176[.]65[.]139[.]40                             76              0.1%
+
+DATA QUALITY
+------------------------------------------------------------------------
+Duplicate URL groups: 0
+  Rule: the same URL appears in more than one record.
+Malformed URLs: 0
+  Rule: bad scheme, missing hostname, invalid port or whitespace.
+Invalid timestamps: 0
+  Rule: dateadded is missing, unreadable or in the future.
+
+NOTES
+------------------------------------------------------------------------
+- One record may contain multiple tags.
+- Tag counts are occurrences; their percentages may sum above 100%.
+- Date range is based on dateadded, not snapshot capture time.
+- validation_30.csv contains up to 30 randomly sampled records (seed 13) for manual review.
+- No live URLs were accessed.
